@@ -11,14 +11,15 @@ app.use(helmet());
 
 const allowedOrigins = config.corsOrigin
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
       // Allow server-to-server requests / curl with no Origin header
-      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      const normalizedOrigin = origin ? origin.replace(/\/+$/, '') : '';
+      if (!origin || allowedOrigins.includes(normalizedOrigin) || allowedOrigins.includes('*')) {
         return callback(null, true);
       }
       return callback(null, false);

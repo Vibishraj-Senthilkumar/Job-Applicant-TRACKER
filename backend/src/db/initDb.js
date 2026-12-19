@@ -7,9 +7,11 @@ async function initDatabase() {
   const schemaPath = path.join(__dirname, 'schema.sql');
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 
-  console.log(
-    `[DB Init] Applying schema to "${config.db.database}" at ${config.db.host}:${config.db.port}...`
-  );
+  const targetLabel = config.db.connectionString
+    ? 'configured DATABASE_URL (PostgreSQL)'
+    : `"${config.db.database}" at ${config.db.host}:${config.db.port}`;
+
+  console.log(`[DB Init] Applying schema to ${targetLabel}...`);
 
   await pool.query(schemaSql);
   console.log('[DB Init] Schema applied successfully.');

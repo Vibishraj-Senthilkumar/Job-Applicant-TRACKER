@@ -21,17 +21,21 @@ function parsePositiveInt(value, defaultValue, name) {
   return parsed;
 }
 
+const databaseUrl = (process.env.DATABASE_URL || '').trim() || null;
+const urlRequiresSsl = Boolean(databaseUrl && /sslmode=require/i.test(databaseUrl));
+
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: parsePositiveInt(process.env.PORT, 5000, 'PORT'),
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
   db: {
+    connectionString: databaseUrl,
     host: process.env.DB_HOST || 'localhost',
     port: parsePositiveInt(process.env.DB_PORT, 5432, 'DB_PORT'),
     database: process.env.DB_NAME || 'job_applicant_tracker',
     user: process.env.DB_USER || 'postgres',
     password: process.env.DB_PASSWORD ?? '',
-    ssl: parseBoolean(process.env.DB_SSL, false),
+    ssl: parseBoolean(process.env.DB_SSL, urlRequiresSsl),
   },
   upload: {
     maxFileSizeBytes:

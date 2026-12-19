@@ -16,9 +16,9 @@ async function startServer() {
     );
   }
 
-  server = app.listen(config.port, () => {
+  server = app.listen(config.port, '0.0.0.0', () => {
     console.log(
-      `[Server] Job Applicant Tracker API running at http://localhost:${config.port}/api (${config.nodeEnv})`
+      `[Server] Job Applicant Tracker API running at http://0.0.0.0:${config.port}/api (${config.nodeEnv})`
     );
   });
 }

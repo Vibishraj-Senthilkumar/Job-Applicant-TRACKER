@@ -3,8 +3,12 @@
   "version": "1.0.0",
   "description": "Node.js, Express, and PostgreSQL backend for the Job Applicant Tracker HR Dashboard",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node src/server.js",
+    "start:prod": "npm run db:init && node src/server.js",
     "dev": "node --watch src/server.js",
     "db:init": "node src/db/initDb.js"
   },

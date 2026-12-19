@@ -1,17 +1,27 @@
 const { Pool } = require('pg');
 const config = require('./env');
 
-const pool = new Pool({
-  host: config.db.host,
-  port: config.db.port,
-  database: config.db.database,
-  user: config.db.user,
-  password: config.db.password,
-  ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
-  max: 15,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
-});
+const poolConfig = config.db.connectionString
+  ? {
+      connectionString: config.db.connectionString,
+      ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+      max: 15,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000,
+    }
+  : {
+      host: config.db.host,
+      port: config.db.port,
+      database: config.db.database,
+      user: config.db.user,
+      password: config.db.password,
+      ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+      max: 15,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 5000,
+    };
+
+const pool = new Pool(poolConfig);
 
 pool.on('error', (err) => {
   console.error('[PostgreSQL] Unexpected idle client error:', err.message);
